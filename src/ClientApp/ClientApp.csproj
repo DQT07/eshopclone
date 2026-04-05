@@ -84,12 +84,14 @@
   </ItemGroup>
 
   <PropertyGroup Condition="$(TargetFramework.Contains('-android'))">
-    <RuntimeIdentifiers>$(RuntimeIdentifiers);android-arm64</RuntimeIdentifiers>
+    <!-- Include emulator and device runtime identifiers so native libraries match the emulator ABI -->
+    <RuntimeIdentifiers>$(RuntimeIdentifiers);android-arm64;android-x64;android-x86</RuntimeIdentifiers>
   </PropertyGroup>
 
-  <!--<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Debug'">
+  <PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Debug'">
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
-  </PropertyGroup>-->
+    <AndroidFastDeploymentType>None</AndroidFastDeploymentType>
+  </PropertyGroup>
 
   <!-- Build Properties must be defined within these property groups to ensure successful publishing
        to the Mac App Store. See: https://aka.ms/maui-publish-app-store#define-build-properties-in-your-project-file -->
